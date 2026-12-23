@@ -1,4 +1,4 @@
-# Sets: unchangeable, unordered collections of unique elements (no duoplicates allowed)
+# Sets: unchangeable, unordered collections of unique elements (no duplicates allowed)
 
 set1 = {1, 2, 3, 4, 5}
 print(type(set1)) # <class 'set'>

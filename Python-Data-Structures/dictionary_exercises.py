@@ -30,3 +30,21 @@ print(new_dict)
 
 new_dict.update({"City": "Beirut"}) # changing the value of the key "City" using update() method
 print(new_dict)
+
+new_dict["Country"] = "USA" # adding a new key-value pair to the dictionary if the key does not exist or changing the value of the key if it exists
+print(new_dict)
+
+new_dict["City"] = "London" # changing the value of the key "City" because it already exists in the dictionary
+print(new_dict)
+
+new_dict.pop("Age") # removing the key-value pair with the key "Age"
+print(new_dict)
+
+del new_dict["Country"] # removing the key-value pair with the key "Country"
+print(new_dict)
+
+new_dict.clear() # removing all key-value pairs from the dictionary
+print(new_dict) # {}
+
+new_dict.popitem() # removing the last inserted key-value pair from the dictionary
+print(new_dict) # {}

@@ -34,7 +34,17 @@ tuples = [(1, 'one'), (3, 'three'), (2, 'two')]
 sorted_tuples = sorted(tuples, key=lambda x: x[1])
 print(sorted_tuples) # [(1, 'one'), (3, 'three'), (2, 'two')]   
 
-# uusing lambda function to sort list of strimgs based on their length
+# using lambda function to sort list of strimgs based on their length
 strings = ["apple", "banana", "cherry", "date"]
 sorted_strings = sorted(strings, key=lambda x: len(x))
 print(sorted_strings) # ['date', 'apple', 'banana', 'cherry']
+
+# using lambda function to sort list of strings based on their last character
+strings = ["apple", "banana", "cherry", "date"]
+sorted_strings = sorted(strings, key=lambda word:word[-1])
+print(sorted_strings) # ['banana', 'date', 'apple', 'cherry']
+
+# using reverse parameter to sort list of strings in descending order based on their last character
+strings = ["apple", "banana", "cherry", "date"]
+sorted_strings = sorted(strings, key=lambda word:word[-1], reverse=True)
+print(sorted_strings) # ['cherry', 'apple', 'date', 'banana']   

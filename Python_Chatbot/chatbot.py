@@ -178,3 +178,7 @@ def run_chatbot(responses):
 run_chatbot(responses)
 
 print(f"The conversation history is:\n{history}")
+
+for chat in history:
+    print(f"User_Chat: {chat}:")
+    print(f"Chatbot: {history[chat]}")

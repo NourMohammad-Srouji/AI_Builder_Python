@@ -69,6 +69,82 @@ def preprocess_text(text):
     return splitted_clean_text # Returns a list of words.
 
 
-text = 'Hello! I love Python, and I love AI.'
-processed_text = preprocess_text(text)
+# text = 'Hello! I love Python, and I love AI.'
+processed_text = preprocess_text(sentence)
 print(f"The text after being processed has became: {processed_text}")
+
+
+# Part 3 — Text Analysis
+# Using the processed text, calculate the following:
+
+# Total number of characters in the original text, including spaces and punctuation.
+# Total number of words.
+# Number of unique words.
+# Number of repeated word occurrences beyond the first occurrence of each word.
+# Average word length, rounded to two decimal places.
+# Longest word.
+# Shortest word.
+# Use appropriate data structures and operators to perform these calculations.
+
+# Create a function called analyze_text(original_text, words) that returns all these results in a dictionary.
+
+def analyze_text(original_text, words):
+    
+    text_info = {}
+    final_result = {}
+    text_full_length = len(original_text)
+    total_number_of_words = len(words)
+    total_length_of_words = 0
+    
+    count_unique_words = 0
+    count_non_unique_words = 0
+    shortest_word = ''
+    longest_word = ''
+    shortest_word_length = longest_word_length = len(words[0])
+    
+    final_result["total number of all characters in the original text"] = text_full_length
+    final_result["total number of words"] = total_number_of_words
+    
+    for word in words:
+        word = word.lower()
+        text_info[word] =  text_info.get(word, 0) + 1
+        total_length_of_words += len(word)
+            
+    print(text_info) # checking the result before continuing
+    
+    for key, value in text_info.items():
+        print(f"The word {key} is repeated {value} time(s).")
+        
+        if (len(key) >= longest_word_length):
+            longest_word_length = len(key)
+            longest_word = key 
+            
+        if (len(key) <= shortest_word_length):
+            shortest_word_length = len(key)
+            shortest_word = key 
+            
+        if (value == 1):
+            count_unique_words += 1
+        else:
+            count_non_unique_words += 1
+            final_result[ '"' + key + '"' + ' occurrence beyond first occurrence is'] = value - 1
+            print(f"{key} occurs {value -1} time(s) beyond the first occurrence")
+    
+    average_word_length = float(format(total_length_of_words/total_number_of_words, '.2f'))
+    
+    final_result["average_word_length"] = average_word_length
+    final_result["shortest_word"] = shortest_word
+    final_result["longest_word"] = longest_word
+    final_result['number of unique words'] = count_unique_words
+    final_result["number of repeated words"] = count_non_unique_words
+        
+    return final_result
+    
+print(f"The final result of the the entered text is: {analyze_text(sentence, processed_text)}")
+
+# Part 4 — Word Frequency Analysis
+# Create a function called word_frequency(words) that:
+
+# Creates a dictionary where each key represents a word.
+# Stores the number of occurrences of each word as its value.
+# Returns the frequency dictionary.

@@ -148,3 +148,22 @@ print(f"The final result of the the entered text is: {analyze_text(sentence, pro
 # Creates a dictionary where each key represents a word.
 # Stores the number of occurrences of each word as its value.
 # Returns the frequency dictionary.
+
+def word_frequency(words):
+    frequency_dict = {}
+    
+    for word in words:
+        frequency_dict[word] = frequency_dict.get(word, 0) + 1
+        
+    return frequency_dict
+
+frequency_word = word_frequency(processed_text)
+most_frequently_occurring_word = max(frequency_word, key=lambda word: frequency_word[word])
+frequency_most_frequent_occurring_word = max(frequency_word.values())
+
+duplicate_words = [word for word in frequency_word if frequency_word[word] > 1]
+
+print(f"The most frequently occurring word is: {most_frequently_occurring_word}")
+print(f"The frequency of {most_frequently_occurring_word} is: {frequency_most_frequent_occurring_word} times")
+print(f"Using a list comprehension. The words that appear more than once are: {duplicate_words}")
+
